@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Medical Terminology 1 — Self-Study · MD Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:       #0f1e35;
+  --navy-mid:   #1a2f4a;
+  --navy-light: #243d58;
+  --gold:       #b8976a;
+  --gold-light: #d4b896;
+  --gold-pale:  #f0e8da;
+  --cream:      #f8f4ee;
+  --cream-dark: #ece5d9;
+  --white:      #ffffff;
+  --text:       #1c1c1c;
+  --muted:      #6b7280;
+  --green:      #2d6a4f;
+  --green-bg:   #eaf4ef;
+  --red:        #8b2020;
+  --red-bg:     #fdf0f0;
+  --blue:       #1a3a5c;
+  --blue-bg:    #eef3f9;
+  --amber:      #7a4f00;
+  --amber-bg:   #fdf6e3;
+  --gap: 88px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.75;
+  font-size:15px;
+}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:space-between;
+  height:54px;padding:0 28px;
+  box-shadow:0 2px 24px rgba(0,0,0,.35);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:500;
+  color:var(--gold);letter-spacing:.08em;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-links{
+  display:flex;list-style:none;
+  overflow-x:auto;scrollbar-width:none;
+  margin-left:24px;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  color:rgba(255,255,255,.55);
+  text-decoration:none;font-size:10.5px;
+  font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:0 12px;height:54px;line-height:54px;
+  display:block;white-space:nowrap;
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero{
+  background:var(--navy);
+  padding:70px 0 80px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;bottom:-80px;right:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,151,106,.1) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{max-width:900px;margin:0 auto;padding:0 32px}
+.hero-tag{
+  font-size:10.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-tag::after{content:'';display:block;width:44px;height:1px;background:var(--gold);opacity:.4}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,6.5vw,78px);
+  font-weight:300;line-height:1.08;
+  color:var(--white);
+}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-desc{
+  max-width:560px;margin-top:22px;
+  color:rgba(255,255,255,.48);font-size:14px;
+  font-weight:300;line-height:1.7;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:36px;
+  margin-top:42px;padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.meta-item{display:flex;flex-direction:column;gap:5px}
+.meta-label{
+  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);opacity:.65;
+}
+.meta-val{font-size:13.5px;color:rgba(255,255,255,.7)}
+
+/* ══════════════════════════════════════════
+   HOW TO STUDY BOX
+══════════════════════════════════════════ */
+.how-to{
+  background:var(--navy-mid);
+  border-left:4px solid var(--gold);
+  border-radius:0 6px 6px 0;
+  padding:22px 28px;margin:40px 0 0;
+  color:rgba(255,255,255,.75);font-size:13.5px;line-height:1.7;
+}
+.how-to strong{color:var(--gold-light)}
+
+/* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+.container{max-width:900px;margin:0 auto;padding:0 32px}
+section{padding:var(--gap) 0}
+section+section{border-top:1px solid var(--cream-dark)}
+
+/* Section header */
+.sec-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:36px}
+.sec-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:300;
+  color:var(--gold);opacity:.28;line-height:1;
+  min-width:52px;flex-shrink:0;
+}
+.sec-meta{display:flex;flex-direction:column;gap:5px}
+.sec-tag{
+  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:500;color:var(--navy);
+  line-height:1.15;
+}
+/* Portuguese pedagogy intro */
+.pt-intro{
+  background:var(--blue-bg);
+  border-left:3px solid #7da0c0;
+  border-radius:0 6px 6px 0;
+  padding:16px 22px;margin-bottom:28px;
+  font-size:13.5px;color:var(--blue);line-height:1.7;
+}
+.pt-intro strong{font-weight:500;color:var(--navy)}
+
+/* ══════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════ */
+.card{
+  background:var(--white);
+  border:1px solid var(--cream-dark);
+  border-radius:6px;padding:28px 32px;
+  margin-bottom:20px;
+  transition:box-shadow .25s;
+}
+.card:hover{box-shadow:0 8px 32px rgba(15,30,53,.07)}
+.card-head{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;color:var(--navy);
+  margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;
+}
+.card-head::before{
+  content:'';display:block;
+  width:4px;height:22px;
+  background:var(--gold);border-radius:2px;flex-shrink:0;
+}
+/* Card-level PT explanation */
+.card-pt{
+  font-size:13px;color:var(--muted);
+  font-style:italic;margin-bottom:18px;
+  padding-left:14px;line-height:1.6;
+  border-left:2px solid var(--cream-dark);
+}
+
+/* ══════════════════════════════════════════
+   PEDAGOGY CALLOUTS
+══════════════════════════════════════════ */
+/* ⚠ Common mistake */
+.callout{
+  border-radius:6px;padding:16px 20px;
+  margin-top:16px;font-size:13.5px;line-height:1.65;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.callout.mistake{background:var(--red-bg);color:var(--red)}
+.callout.tip{background:var(--green-bg);color:var(--green)}
+.callout.note{background:var(--amber-bg);color:var(--amber)}
+.callout strong{font-weight:600}
+.callout s{opacity:.6;text-decoration:line-through}
+
+/* ══════════════════════════════════════════
+   COMPARE BLOCK
+══════════════════════════════════════════ */
+.compare{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--cream-dark);
+  border-radius:6px;overflow:hidden;
+  margin-bottom:16px;
+}
+@media(max-width:600px){.compare{grid-template-columns:1fr}}
+.cmp-col{background:var(--white);padding:24px 26px}
+.cmp-label{
+  font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin-bottom:8px;
+}
+.cmp-word{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;color:var(--navy);margin-bottom:4px;
+}
+.cmp-pt{font-size:12.5px;color:var(--muted);margin-bottom:10px;font-style:italic}
+.cmp-ex{font-size:13.5px;color:var(--text);line-height:1.65}
+.cmp-ex em{font-style:italic}
+
+/* ══════════════════════════════════════════
+   EXAMPLE BOX (dark)
+══════════════════════════════════════════ */
+.ex-box{
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+  border-radius:6px;padding:24px 28px;margin-top:18px;
+}
+.ex-box-label{
+  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;font-weight:500;
+}
+.ex-box p{color:rgba(255,255,255,.82);font-size:14px;line-height:1.85}
+.ex-box strong{color:var(--gold-light);font-weight:500}
+.ex-box em{color:rgba(255,255,255,.55);font-style:italic}
+
+/* ══════════════════════════════════════════
+   VERB / DATA TABLE
+══════════════════════════════════════════ */
+.vtable{width:100%;border-collapse:collapse;margin-top:14px}
+.vtable th{
+  background:var(--navy);color:var(--gold);
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:500;padding:12px 16px;text-align:left;
+}
+.vtable td{
+  padding:14px 16px;font-size:13.5px;line-height:1.6;
+  border-bottom:1px solid var(--cream-dark);
+  vertical-align:top;
+}
+.vtable tr:last-child td{border-bottom:none}
+.vtable tr:nth-child(even) td{background:#faf7f2}
+.vword{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--navy);
+  display:block;margin-bottom:2px;
+}
+.vpt{font-size:11.5px;color:var(--gold);font-weight:500;display:block}
+
+/* ══════════════════════════════════════════
+   VOCAB GRID
+══════════════════════════════════════════ */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.vitem{
+  background:var(--cream);border-radius:5px;
+  padding:18px 20px;border-left:3px solid var(--gold);
+}
+.ven{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:700;color:var(--navy);
+}
+.vptlabel{font-size:12px;color:var(--muted);margin-top:2px;font-style:italic}
+.vnote{font-size:13px;color:var(--text);margin-top:8px;line-height:1.6}
+
+/* ══════════════════════════════════════════
+   LIST
+══════════════════════════════════════════ */
+.ilist{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ilist li{
+  padding:12px 18px;background:var(--cream);
+  border-radius:4px;font-size:13.5px;line-height:1.65;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.ilist li::before{content:'—';color:var(--gold);flex-shrink:0;margin-top:1px}
+.ilist strong{color:var(--navy);font-weight:600}
+.ilist .ptag{
+  display:inline-block;margin-left:6px;
+  font-size:11px;color:var(--muted);font-style:italic;
+}
+
+/* ══════════════════════════════════════════
+   SETTINGS / UNIT CARDS
+══════════════════════════════════════════ */
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:580px){.unit-grid{grid-template-columns:1fr}}
+.unit-card{
+  background:var(--white);border:1px solid var(--cream-dark);
+  border-radius:6px;padding:22px 24px;
+  border-top:3px solid var(--gold);
+}
+.unit-en{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;color:var(--navy);
+}
+.unit-abbr{font-size:11.5px;color:var(--gold);font-weight:500;letter-spacing:.06em;margin-bottom:8px;margin-top:2px}
+.unit-body{font-size:13px;color:var(--text);line-height:1.65}
+.unit-body em{font-style:italic;color:var(--muted)}
+
+/* ══════════════════════════════════════════
+   TITLE CARDS
+══════════════════════════════════════════ */
+.title-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px}
+.title-card{
+  background:var(--white);border:1px solid var(--cream-dark);
+  border-radius:6px;padding:20px 22px;
+  border-bottom:3px solid var(--gold);
+}
+.title-abbrev{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--navy);
+}
+.title-full{font-size:13px;font-weight:600;color:var(--text);margin-top:3px}
+.title-note{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.55}
+
+/* ══════════════════════════════════════════
+   PAIN SCALE
+══════════════════════════════════════════ */
+.pain-scale{display:flex;border-radius:6px;overflow:hidden;margin:18px 0}
+.pain-seg{flex:1;padding:14px 8px;text-align:center;color:var(--white);font-size:12px;font-weight:500;letter-spacing:.04em}
+.pain-seg .pn{font-size:20px;font-family:'Cormorant Garamond',serif;font-weight:700;display:block}
+.pain-seg.mild{background:#5a9e72}
+.pain-seg.moderate{background:#d9894a}
+.pain-seg.severe{background:#c4543a}
+.pain-seg.excruciating{background:#8b1a1a}
+
+/* ══════════════════════════════════════════
+   ABBREVIATION GRID
+══════════════════════════════════════════ */
+.abbr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.abbr-item{
+  background:var(--white);border:1px solid var(--cream-dark);
+  border-radius:5px;padding:14px 16px;
+}
+.abbr-code{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--navy);
+}
+.abbr-full{font-size:12px;color:var(--text);margin-top:2px}
+.abbr-pt{font-size:12px;color:var(--gold);font-weight:500;margin-top:4px}
+
+/* ══════════════════════════════════════════
+   REGISTER
+══════════════════════════════════════════ */
+.reg-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:720px){.reg-grid{grid-template-columns:1fr}}
+.reg-col{
+  background:var(--white);border:1px solid var(--cream-dark);
+  border-radius:6px;padding:22px;position:relative;overflow:hidden;
+}
+.reg-col::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.reg-col.c1::before{background:var(--gold)}
+.reg-col.c2::before{background:var(--navy-mid)}
+.reg-col.c3::before{background:#7da0b8}
+.reg-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
+.reg-phrase{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--navy);line-height:1.6}
+
+/* ══════════════════════════════════════════
+   NUMBERS
+══════════════════════════════════════════ */
+.num-flex{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.num-tag{
+  background:var(--navy);color:var(--white);
+  padding:12px 20px;border-radius:4px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.num-tag span{font-size:11px;font-family:'DM Sans',sans-serif;color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   DOC LIST
+══════════════════════════════════════════ */
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.doc-grid{grid-template-columns:1fr}}
+.doc-item{
+  background:var(--white);border:1px solid var(--cream-dark);
+  border-radius:5px;padding:16px 20px;
+}
+.doc-en{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--navy)}
+.doc-pt{font-size:12px;color:var(--muted);margin-top:2px;font-style:italic}
+.doc-note{font-size:12.5px;color:var(--text);margin-top:6px;line-height:1.55}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  background:var(--navy);color:rgba(255,255,255,.38);
+  text-align:center;padding:40px 32px;
+  font-size:12px;letter-spacing:.1em;
+}
+footer span{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-brand">MD Talk</div>
+  <ul class="nav-links">
+    <li><a href="#settings">Ambientes</a></li>
+    <li><a href="#titles">Títulos</a></li>
+    <li><a href="#differences">Diferenças-Chave</a></li>
+    <li><a href="#verbs">Verbos</a></li>
+    <li><a href="#changes">Subir & Descer</a></li>
+    <li><a href="#pain">Pain</a></li>
+    <li><a href="#vitals">Vitais</a></li>
+    <li><a href="#numbers">Números</a></li>
+    <li><a href="#history">Anamnese</a></li>
+    <li><a href="#documentation">Documentos</a></li>
+    <li><a href="#abbreviations">Abreviaturas</a></li>
+    <li><a href="#register">Registro</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">MD Talk · Self-Study Module</div>
+    <h1>Medical<br/><em>Terminology 1</em></h1>
+    <p class="hero-desc">Vocabulário essencial para o ambiente hospitalar — com explicações em português, exemplos clínicos reais e alertas de erros comuns.</p>
+
+    <div class="how-to">
+      <strong>Como estudar este material:</strong><br/>
+      Cada seção começa com uma explicação em português do <em>porquê</em> aquela distinção importa na prática clínica. Em seguida, você verá os exemplos em inglês. Preste atenção especial aos blocos <span style="color:#f0c060">⚠ erro comum</span> — eles mostram exatamente o que <em>não</em> dizer. Os blocos verdes trazem dicas de fluência. Leia cada seção em voz alta pelo menos uma vez.
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Data</span>
+        <span class="meta-val">March 24–25, 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Nível</span>
+        <span class="meta-val">B2 → C1</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Formato</span>
+        <span class="meta-val">Self-Study · Bilíngue</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Foco</span>
+        <span class="meta-val">Hospital &amp; Clinical Settings</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="container">
+
+<!-- ══════════════════════════════
+  01 · AMBIENTES HOSPITALARES
+══════════════════════════════ -->
+<section id="settings">
+  <div class="sec-head reveal">
+    <div class="sec-num">01</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Onde a medicina acontece</div>
+      <div class="sec-title">Hospital Settings &amp; Units</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    No Brasil, chamamos de "enfermaria", "ambulatório", "UTI" e "centro cirúrgico". Em inglês, esses termos não são traduções diretas — eles carregam nuances de uso que variam entre EUA e Reino Unido. Usar o termo errado em uma apresentação de caso ou em um congresso internacional pode gerar confusão imediata.
+  </div>
+
+  <div class="unit-grid reveal">
+    <div class="unit-card">
+      <div class="unit-en">Inpatient Unit</div>
+      <div class="unit-abbr">Infirmary · Ward · The Floor</div>
+      <div class="unit-body">Pacientes internados — que ficam no hospital. O termo mais informal é <em>"the floor"</em>.<br/><br/>
+        <em>"Dr. Porto is on the floor."</em> (ela está na enfermaria)<br/>
+        <em>"The patient is on the 4th floor."</em>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-en">Outpatient Unit</div>
+      <div class="unit-abbr">Ambulatory · Clinic · Office</div>
+      <div class="unit-body">Pacientes atendidos sem internação. "Office" = consultório.<br/><br/>
+        <em>"I saw 10 outpatients today."</em><br/>
+        <em>"I have office hours this afternoon."</em>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-en">Intensive Care Unit</div>
+      <div class="unit-abbr">ICU · MICU · SICU · NICU · PICU</div>
+      <div class="unit-body">UTI. As variações indicam a especialidade:<br/>
+        <em>Medical, Surgical, Neonatal, Pediatric ICU.</em><br/><br/>
+        <em>"The patient was transferred to the ICU."</em><br/>
+        <em>"She's been in the ICU for 3 days."</em>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-en">Operating Room</div>
+      <div class="unit-abbr">OR (EUA) · Theatre (UK)</div>
+      <div class="unit-body">Centro cirúrgico / sala de cirurgia.<br/><br/>
+        <em>"The patient is in the OR."</em><br/>
+        <em>"We have three cases in the OR today."</em>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-en">Emergency Department</div>
+      <div class="unit-abbr">ED (formal) · ER (informal)</div>
+      <div class="unit-body">Pronto-socorro. <em>ED</em> é o termo acadêmico correto; <em>ER</em> é comum na fala e nas séries.<br/><br/>
+        <em>"The patient came through the ED."</em>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-en">Step-Down Unit</div>
+      <div class="unit-abbr">SDU · IMC · PCU</div>
+      <div class="unit-body">Unidade semi-intensiva — entre a UTI e a enfermaria. Equivale à nossa UCO ou UCI.<br/><br/>
+        <em>"He was stepped down to the PCU overnight."</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- AT vs IN -->
+  <div class="card reveal">
+    <div class="card-head">At the hospital vs. In the hospital</div>
+    <div class="card-pt">Esta é uma das distinções mais simples — e mais esquecidas. Em inglês, a preposição muda dependendo de quem está no hospital: profissional/visitante usa <em>at</em>; paciente internado usa <em>in</em>. Parece pequeno, mas é um erro que chama atenção imediata de falantes nativos.</div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-label">AT → profissionais &amp; visitantes</div>
+        <div class="cmp-word">at the hospital</div>
+        <div class="cmp-pt">"Estou no hospital" (trabalhando ou visitando)</div>
+        <div class="cmp-ex">
+          <em>"I work at the hospital."</em><br/>
+          <em>"I'm at the hospital right now."</em><br/>
+          <em>"She arrived at the hospital at 8am."</em>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">IN → pacientes internados</div>
+        <div class="cmp-word">in the hospital</div>
+        <div class="cmp-pt">"Está internado no hospital"</div>
+        <div class="cmp-ex">
+          <em>"The patient has been in the hospital for 5 days."</em><br/>
+          <em>"My mother is in the hospital."</em>
+        </div>
+      </div>
+    </div>
+    <div class="callout mistake reveal">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erro comum:</strong> <s>"My patient is at the hospital"</s> — se ele está internado, o correto é <strong>"in the hospital"</strong>. <em>At</em> daria a entender que ele foi lá a passeio.</div>
+    </div>
+  </div>
+
+  <!-- Room / Bay -->
+  <div class="card reveal">
+    <div class="card-head">Room · Booth · Bay — Espaços Clínicos</div>
+    <div class="card-pt">Cada espaço dentro do hospital tem um nome específico em inglês. Usar "room" para tudo é impreciso e soa informal demais em contextos clínicos formais.</div>
+    <ul class="ilist">
+      <li><strong>Room 698</strong> <span class="ptag">quarto / consultório numerado</span> — <em>"The patient is in Room 698."</em></li>
+      <li><strong>Booth / Room 125</strong> <span class="ptag">box em ambulatório</span> — espaços menores de atendimento em unidades ambulatoriais.</li>
+      <li><strong>Bay</strong> <span class="ptag">área aberta com múltiplos leitos</span> — comum em UTI e ER. <em>"Bed 3 in Bay B."</em></li>
+      <li><strong>Scrub room</strong> <span class="ptag">sala de paramentação</span> — antecâmara do OR onde os cirurgiões se preparam.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  02 · TÍTULOS PROFISSIONAIS
+══════════════════════════════ -->
+<section id="titles">
+  <div class="sec-head reveal">
+    <div class="sec-num">02</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Hierarquia e formas de tratamento</div>
+      <div class="sec-title">Professional Titles &amp; Forms of Address</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    O sistema de hierarquia médica nos EUA e no Reino Unido é diferente do brasileiro. Entender quem é o <em>attending</em>, quem é o <em>resident</em> e quem é o <em>fellow</em> é essencial para se comunicar corretamente em rounds, apresentações de caso e cartas de encaminhamento. Além disso, há diferenças importantes no uso de <em>Dr.</em>, <em>MD</em> e outros títulos que, se usados errado, podem parecer descortesia ou falta de conhecimento da cultura médica anglófona.
+  </div>
+
+  <div class="title-grid reveal">
+    <div class="title-card">
+      <div class="title-abbrev">Dr.</div>
+      <div class="title-full">Doctor — forma de tratamento</div>
+      <div class="title-note">Usado antes do nome para MDs, PhDs e, em alguns países, dentistas e veterinários. Sempre com ponto no inglês americano. <em>"Dr. Porto."</em></div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">MD</div>
+      <div class="title-full">Medical Doctor — credencial</div>
+      <div class="title-note">Vem <strong>depois</strong> do nome: <em>"Maria Porto, MD."</em> Nunca combine: <s>"Dr. Maria Porto, MD"</s> — é redundante e incorreto.</div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Mr. / Ms.</div>
+      <div class="title-full">Títulos civis</div>
+      <div class="title-note">Para pacientes e não-médicos. Curiosidade: no Reino Unido, cirurgiões seniores são chamados de <em>"Mr."</em> — é uma distinção de prestígio, não de rebaixamento.</div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Attending</div>
+      <div class="title-full">Médico responsável legal</div>
+      <div class="title-note">O médico sênior legalmente responsável pelo paciente. Equivale ao "médico assistente" ou "responsável" no Brasil.<br/><em>"Who is the attending on this case?"</em></div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Resident</div>
+      <div class="title-full">Médico em residência</div>
+      <div class="title-note">Trabalha sob supervisão do attending. <em>"The resident presented the case during rounds."</em></div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Fellow</div>
+      <div class="title-full">Subespecialidade (pós-residência)</div>
+      <div class="title-note">Médico em treinamento de subespecialidade após a residência. <em>"She's a cardiology fellow."</em></div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Intern</div>
+      <div class="title-full">R1 — primeiro ano</div>
+      <div class="title-note">No sistema americano, o primeiro ano da residência. Atenção: <em>internship</em> em outros contextos significa estágio, não residência.</div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">NP / PA</div>
+      <div class="title-full">Nurse Practitioner / Physician Assistant</div>
+      <div class="title-note">Profissionais de nível avançado que podem prescrever em muitos estados. Não têm equivalente direto no Brasil.</div>
+    </div>
+    <div class="title-card">
+      <div class="title-abbrev">Consultant</div>
+      <div class="title-full">Especialista (UK) / Consultor (EUA)</div>
+      <div class="title-note">No UK: médico mais sênior do hospital. Nos EUA: especialista chamado para dar uma opinião sobre um caso. <em>"We consulted nephrology."</em></div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:20px">
+    <div class="card-head">Doctor vs. Physician vs. Attending</div>
+    <div class="card-pt">Três palavras que em português traduzimos todas como "médico" — mas em inglês têm usos e registros diferentes. Confundi-las em uma apresentação formal é um erro perceptível.</div>
+    <ul class="ilist">
+      <li><strong>Doctor</strong> <span class="ptag">informal / coloquial</span> — Usado por pacientes e no dia a dia. Pode referir-se a qualquer doutor (PhD incluído).</li>
+      <li><strong>Physician</strong> <span class="ptag">formal / escrito</span> — Sempre um médico (MD). Use em cartas, artigos, prontuário: <em>"The treating physician recommended surgery."</em></li>
+      <li><strong>Attending</strong> <span class="ptag">papel hierárquico</span> — O médico de plantão responsável. <em>"The attending approved the discharge."</em></li>
+    </ul>
+    <div class="callout tip reveal">
+      <span class="callout-icon">✓</span>
+      <div><strong>Dica de fluência:</strong> Em contextos formais e escritos (artigos, relatórios, prontuários), prefira <em>physician</em>. Na fala clínica do dia a dia, <em>doctor</em> é perfeitamente adequado. <em>Attending</em> é um título de função — use-o quando estiver se referindo ao papel hierárquico, não apenas à pessoa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  03 · DIFERENÇAS-CHAVE
+══════════════════════════════ -->
+<section id="differences">
+  <div class="sec-head reveal">
+    <div class="sec-num">03</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Precisão linguística</div>
+      <div class="sec-title">Key Word Distinctions</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Erros de precisão vocabular em medicina não são apenas erros de inglês — eles podem comunicar informações clínicas incorretas. Saber a diferença entre <em>assess</em> e <em>evaluate</em>, ou entre <em>order</em> e <em>demand</em>, determina se você está descrevendo uma ação médica corretamente ou atribuindo ao paciente uma ação que foi sua.
+  </div>
+
+  <!-- Attend vs Attend to -->
+  <div class="card reveal">
+    <div class="card-head">Attend vs. Attend to</div>
+    <div class="card-pt">Em português usamos "comparecer" e "atender" — duas palavras diferentes. Em inglês, a diferença está na presença ou ausência da preposição <em>to</em>. Sem <em>to</em>: você foi a algum lugar. Com <em>to</em>: você cuidou de alguém.</div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-label">Attend — comparecer</div>
+        <div class="cmp-word">attend</div>
+        <div class="cmp-pt">ir a um evento / estar presente</div>
+        <div class="cmp-ex">
+          <em>"I attended my English class today."</em><br/>
+          <em>"She attended the medical conference."</em><br/>
+          <em>"I attended the grand rounds lecture."</em>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Attend to — atender ao paciente</div>
+        <div class="cmp-word">attend to</div>
+        <div class="cmp-pt">prestar cuidado / atender clinicamente</div>
+        <div class="cmp-ex">
+          <em>"I attended to 10 inpatients during my morning round."</em><br/>
+          <em>"I attended to 10 outpatients in my office."</em>
+        </div>
+      </div>
+    </div>
+    <div class="callout mistake">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erro comum:</strong> <s>"I attended 10 patients today"</s> — sem o <em>to</em>, a frase significa que você foi a 10 pacientes como se fosse a um evento. O correto é <strong>"I attended to 10 patients."</strong></div>
+    </div>
+  </div>
+
+  <!-- Round -->
+  <div class="card reveal">
+    <div class="card-head">Round — Três Construções</div>
+    <div class="card-pt">A palavra <em>round</em> (visita aos pacientes internados) aparece de três formas diferentes em inglês clínico. Todas são corretas e usadas — você precisa reconhecer e usar as três com naturalidade.</div>
+    <ul class="ilist">
+      <li><strong>Make rounds</strong> <span class="ptag">fazer visita</span> — <em>"I'm making rounds now."</em> / <em>"I make rounds every morning at 7."</em></li>
+      <li><strong>Be on rounds</strong> <span class="ptag">estar em visita</span> — <em>"I'm on rounds now."</em> / <em>"She's on rounds, can I take a message?"</em></li>
+      <li><strong>Round on patients</strong> <span class="ptag">fazer visita a pacientes — verbo</span> — <em>"I'm rounding on my patients."</em> / <em>"We round on patients every day at 8am."</em></li>
+    </ul>
+    <div class="callout tip">
+      <span class="callout-icon">✓</span>
+      <div><strong>Dica:</strong> <em>Round on</em> como verbo é a construção mais dinâmica e moderna — muito usada em programas de residência americanos. É a que mais impressiona por demonstrar fluência real.</div>
+    </div>
+  </div>
+
+  <!-- Test vs Exam -->
+  <div class="card reveal">
+    <div class="card-head">Test vs. Exam</div>
+    <div class="card-pt">Em português, "exame" cobre tudo — exame de sangue, exame físico, exame de imagem. Em inglês, essa distinção é fundamental e não pode ser ignorada.</div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-label">Test — laboratorial e imagem</div>
+        <div class="cmp-word">test</div>
+        <div class="cmp-pt">exame de sangue, urina, imagem</div>
+        <div class="cmp-ex">
+          <em>"We ran a lab test."</em><br/>
+          <em>"I ordered imaging tests."</em><br/>
+          <em>"Let me run some labs."</em> (coloquial)<br/>
+          <em>"We need further lab work."</em>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Exam — exame físico</div>
+        <div class="cmp-word">exam</div>
+        <div class="cmp-pt">physical examination</div>
+        <div class="cmp-ex">
+          <em>"I performed a full physical exam."</em><br/>
+          <em>"The neurological exam was unremarkable."</em><br/>
+          <em>"On exam, the abdomen was soft."</em>
+        </div>
+      </div>
+    </div>
+    <div class="callout mistake">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erro comum:</strong> <s>"I ordered a blood exam"</s> — em inglês, o correto é <strong>"I ordered a blood test"</strong> ou <strong>"I ordered lab work."</strong> <em>Exam</em> é reservado para o exame físico.</div>
+    </div>
+  </div>
+
+  <!-- Assess vs Evaluate -->
+  <div class="card reveal">
+    <div class="card-head">Assess vs. Evaluate</div>
+    <div class="card-pt">Ambas significam "avaliar" em português, mas em inglês clínico elas descrevem ações diferentes. Usar a palavra errada pode dar a entender que você fez — ou não fez — algo que era esperado.</div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-label">Assess — avaliação física/direta</div>
+        <div class="cmp-word">assess</div>
+        <div class="cmp-pt">avaliar o paciente, examinar, aferir</div>
+        <div class="cmp-ex">
+          <em>"I assessed the patient's abdomen."</em><br/>
+          <em>"She was assessed in the ER on arrival."</em><br/>
+          <em>"We need to assess his neurological status."</em>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Evaluate — análise de dados/opções</div>
+        <div class="cmp-word">evaluate</div>
+        <div class="cmp-pt">avaliar riscos, resultados, tratamentos</div>
+        <div class="cmp-ex">
+          <em>"We evaluated the treatment options."</em><br/>
+          <em>"The team evaluated the test results."</em><br/>
+          <em>"We need to evaluate the risks of surgery."</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Care for vs Take care of -->
+  <div class="card reveal">
+    <div class="card-head">Take care of vs. Care for</div>
+    <div class="card-pt">A diferença é sutil, mas define o contexto — profissional ou pessoal. Em uma apresentação de caso, usar <em>take care of</em> para pacientes soa informal e até levemente inadequado.</div>
+    <div class="compare">
+      <div class="cmp-col">
+        <div class="cmp-label">Take care of — contexto pessoal</div>
+        <div class="cmp-word">take care of</div>
+        <div class="cmp-pt">cuidar de (qualquer coisa/pessoa, informalmente)</div>
+        <div class="cmp-ex">
+          <em>"Take care of the dog."</em><br/>
+          <em>"I'll take care of the paperwork."</em><br/>
+          <em>"She takes care of her elderly parents."</em>
+        </div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Care for — contexto profissional</div>
+        <div class="cmp-word">care for</div>
+        <div class="cmp-pt">cuidar de pacientes (papel profissional)</div>
+        <div class="cmp-ex">
+          <em>"We care for our patients."</em><br/>
+          <em>"The nurse cared for the patient overnight."</em><br/>
+          <em>"This team cares for critically ill patients."</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order / Request / Require / Demand -->
+  <div class="card reveal">
+    <div class="card-head">Order · Request · Require · Demand</div>
+    <div class="card-pt">Quatro verbos que em português traduzimos vagamente como "pedir" ou "solicitar" — mas em inglês cada um descreve uma situação clínica e uma relação de poder diferentes. Usar <em>demand</em> para o que o médico faz, ou <em>order</em> para o que o paciente faz, é um erro conceitual.</div>
+    <table class="vtable">
+      <thead><tr><th>Verbo</th><th>Quem usa / Contexto</th><th>Exemplos clínicos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">order</span><span class="vpt">solicitar (médico → exame/medicação)</span></td>
+          <td>O médico determina um exame, medicamento ou procedimento.</td>
+          <td><em>"I can order a CT scan."</em><br/><em>"The attending ordered antibiotics."</em><br/><em>"She ordered a chest X-ray."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">request</span><span class="vpt">pedir (médico → colega/enfermagem)</span></td>
+          <td>Solicitação entre colegas ou a enfermagem — mais colaborativo que <em>order</em>.</td>
+          <td><em>"I requested the nurse to measure the patient's temperature again."</em><br/><em>"We requested a cardiology consult."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">require</span><span class="vpt">necessitar clinicamente</span></td>
+          <td>Necessidade clínica — sem agência pessoal. Quem "requires" é a situação ou o paciente.</td>
+          <td><em>"The patient requires a swift change in treatment."</em><br/><em>"This case requires further lab work."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">demand</span><span class="vpt">exigir (paciente — pressão emocional)</span></td>
+          <td>Paciente insiste de forma impositiva. Implica tensão — use com cuidado no prontuário.</td>
+          <td><em>"The patient demanded a change in diet."</em><br/><em>"He demanded to speak with the attending."</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout mistake" style="margin-top:16px">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erro conceitual frequente:</strong> <s>"The patient ordered an MRI"</s> — pacientes não "ordenam" exames. O correto é <strong>"The patient requested"</strong> (se ele pediu educadamente) ou <strong>"The patient demanded"</strong> (se ele exigiu). Quem <em>orders</em> é sempre o médico.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  04 · VERBOS CLÍNICOS
+══════════════════════════════ -->
+<section id="verbs">
+  <div class="sec-head reveal">
+    <div class="sec-num">04</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Ação clínica</div>
+      <div class="sec-title">Clinical Verbs — Perform, Undergo &amp; More</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Em inglês clínico, o sujeito do verbo determina quem realizou a ação. Dizer <em>"the patient performed a surgery"</em> é um erro grave — implica que o paciente operou a si mesmo. A escolha do verbo correto é uma questão de precisão clínica, não apenas de gramática.
+  </div>
+
+  <!-- Perform / Carry Out / Undergo -->
+  <div class="card reveal">
+    <div class="card-head">Perform · Carry Out · Undergo · Go Through</div>
+    <div class="card-pt">A mesma cirurgia pode ser descrita com verbos completamente diferentes — dependendo de quem você está descrevendo: o cirurgião (quem faz) ou o paciente (quem recebe). Esta distinção é fundamental em prontuários e apresentações.</div>
+    <table class="vtable">
+      <thead><tr><th>Verbo</th><th>Perspectiva</th><th>Exemplos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">perform</span><span class="vpt">quem executa o procedimento</span></td>
+          <td>Médico / cirurgião — foco na habilidade técnica</td>
+          <td><em>"The surgeon performed 3 surgeries yesterday."</em><br/><em>"I performed a lumbar puncture."</em><br/><em>"She performed a complete physical exam."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">carry out</span><span class="vpt">realizar (mais amplo)</span></td>
+          <td>Médico / equipe / pesquisador — usado também para estudos e protocolos</td>
+          <td><em>"We should carry out further blood tests."</em><br/><em>"A new clinical trial is being carried out."</em><br/><em>"The surgeon carried out 3 surgeries."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">undergo / went through</span><span class="vpt">ser submetido a</span></td>
+          <td>Paciente — recebe o procedimento (sem agência)</td>
+          <td><em>"The patient underwent 3 cycles of chemotherapy."</em><br/><em>"She went through a surgery last month."</em><br/><em>"He underwent a bone marrow transplant."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">submitted to</span><span class="vpt">ser submetido a (formal/escrito)</span></td>
+          <td>Paciente — voz passiva, mais formal</td>
+          <td><em>"The patient was submitted to an appendectomy."</em><br/><em>"She was submitted to radiation therapy."</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout mistake" style="margin-top:16px">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erros clássicos:</strong> <s>"The patient performed a surgery"</s> / <s>"The patient made a surgery"</s> / <s>"The patient did a surgery"</s>. Pacientes não realizam cirurgias — eles <strong>undergo</strong> them. O cirurgião é quem <strong>performs</strong>.</div>
+    </div>
+  </div>
+
+  <!-- Essential verbs -->
+  <div class="card reveal">
+    <div class="card-head">Verbos Essenciais do Dia a Dia Clínico</div>
+    <div class="card-pt">Esses verbos aparecem constantemente em rounds, prontuários, cartas de encaminhamento e artigos. Dominar cada um deles — incluindo com quem ou o quê eles colocam — é o que diferencia um inglês "funcional" de um inglês clínico verdadeiramente fluente.</div>
+    <table class="vtable">
+      <thead><tr><th>Verbo</th><th>Significado clínico</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">refer</span><span class="vpt">encaminhar</span></td>
+          <td>Encaminhar para especialista ou serviço</td>
+          <td><em>"I referred the patient to a cardiologist."</em><br/><em>"She was referred to oncology."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">prescribe</span><span class="vpt">prescrever</span></td>
+          <td>Médico prescreve — sempre o médico como sujeito</td>
+          <td><em>"I prescribed metformin 500mg BID."</em><br/><em>"The attending prescribed broad-spectrum antibiotics."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">administer</span><span class="vpt">administrar</span></td>
+          <td>Enfermagem administra — quem aplica, não quem prescreve</td>
+          <td><em>"The nurse administered the IV antibiotic."</em><br/><em>"The medication was administered at 8am."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">rule out</span><span class="vpt">excluir diagnóstico</span></td>
+          <td>Afastar uma hipótese diagnóstica</td>
+          <td><em>"We need to rule out a pulmonary embolism."</em><br/><em>"The CT ruled out an intracranial hemorrhage."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">rule in</span><span class="vpt">confirmar diagnóstico</span></td>
+          <td>Confirmar uma hipótese (menos comum)</td>
+          <td><em>"The troponin levels ruled in an acute MI."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">follow up</span><span class="vpt">retorno / acompanhamento</span></td>
+          <td>Agendar retorno ou acompanhar evolução</td>
+          <td><em>"The patient will follow up in two weeks."</em><br/><em>"Follow up with labs in 48 hours."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">admit</span><span class="vpt">internar</span></td>
+          <td>Tomar a decisão de internar o paciente</td>
+          <td><em>"We decided to admit the patient for observation."</em><br/><em>"She was admitted through the ED."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">discharge</span><span class="vpt">dar alta</span></td>
+          <td>Alta hospitalar</td>
+          <td><em>"The patient was discharged this morning."</em><br/><em>"She was discharged home with oral antibiotics."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">transfer</span><span class="vpt">transferir</span></td>
+          <td>Transferir de ala, de hospital ou de nível de cuidado</td>
+          <td><em>"She was transferred to the ICU overnight."</em><br/><em>"The patient was transferred to a tertiary center."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">consult</span><span class="vpt">solicitar consultoria</span></td>
+          <td>Pedir opinião de especialista (EUA)</td>
+          <td><em>"We consulted nephrology for AKI management."</em><br/><em>"Cardiology was consulted."</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout note" style="margin-top:16px">
+      <span class="callout-icon">📌</span>
+      <div><strong>Prescribe vs. Administer:</strong> Em inglês clínico, esses dois verbos nunca se confundem. O médico <em>prescribes</em>; a enfermagem <em>administers</em>. Dizer <em>"I administered the medication"</em> como médico implica que você mesmo aplicou — o que pode ser correto em algumas situações, mas é uma distinção importante de manter.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  05 · SUBIR E DESCER (VALORES)
+══════════════════════════════ -->
+<section id="changes">
+  <div class="sec-head reveal">
+    <div class="sec-num">05</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Variações de valores clínicos</div>
+      <div class="sec-title">Increase · Raise · Rise · Elevate &amp; Decrease · Drop · Fall</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Em português dizemos "subiu" e "baixou" para qualquer coisa. Em inglês, cada verbo carrega informação gramatical precisa: transitivo ou intransitivo (precisa ou não de objeto direto?), agentivo (alguém causou) ou espontâneo (aconteceu por si só), abrupto ou gradual. No prontuário e em artigos científicos, essa escolha é essencial para precisão descritiva.
+  </div>
+
+  <!-- Subindo -->
+  <div class="card reveal">
+    <div class="card-head">Valores que sobem — Increase · Raise · Rise · Elevate</div>
+    <div class="card-pt"><strong>A distinção mais importante:</strong> <em>raise</em> e <em>increase</em> (transitivos) precisam de um objeto. <em>Rise</em> (intransitivo) não. E <em>elevated</em> como adjetivo é o mais usado em texto clínico.</div>
+    <table class="vtable">
+      <thead><tr><th>Palavra</th><th>Tipo gramatical</th><th>Uso clínico</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">elevated</span><span class="vpt">adjetivo — o mais comum</span></td>
+          <td>Adjetivo — descreve o estado atual</td>
+          <td><em>"Elevated creatinine."</em> / <em>"Elevated troponin."</em><br/><em>"BP is elevated."</em> / <em>"Elevated WBC count."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">rise / rose</span><span class="vpt">verbo intransitivo</span></td>
+          <td>Sem objeto direto — o sujeito sobe por si</td>
+          <td><em>"Her temperature rose to 39°C."</em><br/><em>"CRP levels rose significantly."</em><br/><em>"The patient's HR rose during exertion."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">increase</span><span class="vpt">transitivo ou intransitivo</span></td>
+          <td>Pode ter ou não objeto direto</td>
+          <td><em>"The dose was increased."</em> (transitivo, passivo)<br/><em>"Her heart rate increased."</em> (intransitivo)</td>
+        </tr>
+        <tr>
+          <td><span class="vword">raise</span><span class="vpt">verbo transitivo — precisa de objeto</span></td>
+          <td>Sempre tem objeto — algo ou alguém causou a subida</td>
+          <td><em>"We raised the dose of metoprolol."</em><br/><em>"Fever raises heart rate."</em><br/><em>"The new drug raised her BP."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">enhance</span><span class="vpt">amplificar uma qualidade existente</span></td>
+          <td>Ampliar algo que já existe — não melhorar algo ruim</td>
+          <td><em>"Contrast enhances visualization of the lesion."</em><br/><em>"This drug enhances immune response."</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout mistake" style="margin-top:16px">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erro clássico com enhance:</strong> <s>"The patient's condition enhanced"</s> — <em>enhance</em> não se usa para melhora clínica de um estado ruim. O correto é <strong>"The patient's condition improved."</strong> <em>Enhance</em> amplifica algo que já é bom ou presente, não recupera algo deteriorado.</div>
+    </div>
+    <div class="callout note" style="margin-top:12px">
+      <span class="callout-icon">📌</span>
+      <div><strong>Improve vs. Get better:</strong> <em>Improve</em> é formal — use em prontuário e apresentações. <em>"The patient's condition improved."</em> Para falar com o paciente, prefira <em>get better</em>: <em>"You should get better within a week."</em></div>
+    </div>
+  </div>
+
+  <!-- Descendo -->
+  <div class="card reveal">
+    <div class="card-head">Valores que caem — Decrease · Drop · Fall · Decline</div>
+    <div class="card-pt">Assim como nos verbos de subida, a escolha entre <em>drop</em> e <em>decline</em> carrega informação clínica: <em>drop</em> implica queda abrupta e geralmente preocupante; <em>decline</em> implica deterioração progressiva.</div>
+    <table class="vtable">
+      <thead><tr><th>Palavra</th><th>Nuance</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">low</span><span class="vpt">adjetivo — o mais comum</span></td>
+          <td>Descreve o estado atual — abaixo do normal</td>
+          <td><em>"Low sodium."</em> / <em>"Low platelet count."</em><br/><em>"Low hemoglobin — 7.8 g/dL."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">drop / dropped</span><span class="vpt">queda abrupta, aguda</span></td>
+          <td>Implica rapidez e geralmente urgência clínica</td>
+          <td><em>"Her BP dropped to 80/50."</em><br/><em>"Sats dropped to 88%."</em><br/><em>"His platelets dropped overnight."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">decrease / fall</span><span class="vpt">diminuição mais gradual</span></td>
+          <td>Queda progressiva — mais descritivo que urgente</td>
+          <td><em>"Hemoglobin decreased over 48 hours."</em><br/><em>"Urine output fell throughout the night."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">decline</span><span class="vpt">deterioração progressiva</span></td>
+          <td>Tendência de piora — frequente para função orgânica</td>
+          <td><em>"Renal function declined progressively."</em><br/><em>"The patient's condition declined."</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Level / Count -->
+  <div class="card reveal">
+    <div class="card-head">Level · Count · Value · Result — Resultados de Exames</div>
+    <div class="card-pt">Em português usamos "exame" para tudo. Em inglês, o vocabulário é mais específico: cada tipo de resultado tem sua palavra correta.</div>
+    <ul class="ilist">
+      <li><strong>level</strong> <span class="ptag">concentração de substância no sangue</span> — <em>"sodium level, creatinine level, glucose level, troponin level, drug level."</em></li>
+      <li><strong>count</strong> <span class="ptag">número de células</span> — <em>"white blood cell count (WBC), platelet count, red cell count, lymphocyte count."</em></li>
+      <li><strong>value</strong> <span class="ptag">qualquer resultado numérico</span> — <em>"The lab values came back."</em> / <em>"What's his creatinine value?"</em></li>
+      <li><strong>result / findings</strong> <span class="ptag">resultado geral ou de imagem</span> — <em>"The imaging findings were unremarkable."</em> / <em>"We're waiting for the lab results."</em></li>
+    </ul>
+    <div class="ex-box">
+      <div class="ex-box-label">Em contexto</div>
+      <p>
+        <strong>"Her creatinine levels are elevated."</strong> <em>(concentração)</em><br/>
+        <strong>"The platelet count dropped to 80,000."</strong> <em>(número de células)</em><br/>
+        <strong>"We're waiting for the lab results."</strong> <em>(resultado geral)</em><br/>
+        <strong>"The CBC showed a low white cell count."</strong> <em>(hemograma — tipo de exame)</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  06 · PAIN
+══════════════════════════════ -->
+<section id="pain">
+  <div class="sec-head reveal">
+    <div class="sec-num">06</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Linguagem de sintomas</div>
+      <div class="sec-title">Pain — Assessment &amp; Description</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Dor é o sintoma mais relatado em medicina. Saber perguntar, classificar e documentar dor corretamente em inglês é uma das habilidades mais imediatas e práticas que você pode desenvolver. Além disso, os qualificadores de dor (<em>sharp, dull, throbbing</em>...) são essenciais para transmitir o quadro clínico com precisão em rounds, artigos e cartas.
+  </div>
+
+  <!-- Pain / Hurt / Ache / Sore -->
+  <div class="card reveal">
+    <div class="card-head">Pain · Hurt · Ache · Sore</div>
+    <div class="card-pt">Em português, "dor" é uma só palavra que funciona como substantivo e verbo. Em inglês, cada palavra tem uma função gramatical diferente — e misturá-las é um erro imediatamente perceptível.</div>
+    <div class="compare" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="cmp-col">
+        <div class="cmp-label">Substantivo</div>
+        <div class="cmp-word">pain</div>
+        <div class="cmp-pt">a dor</div>
+        <div class="cmp-ex"><em>"She has pain in her chest."</em><br/><em>"The pain is sharp."</em><br/><em>"He's in pain."</em></div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Verbo</div>
+        <div class="cmp-word">hurt</div>
+        <div class="cmp-pt">doer</div>
+        <div class="cmp-ex"><em>"It hurts when I breathe."</em><br/><em>"Where does it hurt?"</em><br/><em>"My back hurts."</em></div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Adj. / verbo — muscular/difuso</div>
+        <div class="cmp-word">ache</div>
+        <div class="cmp-pt">dor muscular / difusa</div>
+        <div class="cmp-ex"><em>"My muscles ache."</em><br/><em>"Headache, backache, stomachache."</em></div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-label">Adjetivo — local/inflamado</div>
+        <div class="cmp-word">sore</div>
+        <div class="cmp-pt">dolorido, sensível</div>
+        <div class="cmp-ex"><em>"My throat is sore."</em><br/><em>"I have sore muscles."</em><br/><em>"The wound is sore."</em></div>
+      </div>
+    </div>
+    <div class="callout mistake">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Erros comuns:</strong> <s>"I have pain in my throat"</s> → <strong>"My throat is sore"</strong>. <s>"My back pains me"</s> → <strong>"My back hurts"</strong> ou <strong>"I have back pain."</strong></div>
+    </div>
+  </div>
+
+  <!-- Pain intensity -->
+  <div class="card reveal">
+    <div class="card-head">Pain Intensity — Intensidade da Dor</div>
+    <div class="card-pt">Os qualificadores de intensidade em inglês não são traduções literais dos portugueses. <em>Light</em> (leve) não é correto — o termo correto é <em>mild</em>. <em>Medium</em> não existe nesse contexto — use <em>moderate</em>. <em>Hard</em> ou <em>strong</em> não qualificam dor — o correto é <em>severe</em>.</div>
+    <div class="pain-scale">
+      <div class="pain-seg mild"><span class="pn">1–3</span>MILD<br/><small style="font-size:10px;opacity:.8">não: "light"</small></div>
+      <div class="pain-seg moderate"><span class="pn">4–6</span>MODERATE<br/><small style="font-size:10px;opacity:.8">não: "medium"</small></div>
+      <div class="pain-seg severe"><span class="pn">7–9</span>SEVERE<br/><small style="font-size:10px;opacity:.8">não: "hard/strong"</small></div>
+      <div class="pain-seg excruciating"><span class="pn">10</span>EXCRUCIATING<br/><small style="font-size:10px;opacity:.8">insuportável</small></div>
+    </div>
+    <div class="ex-box">
+      <div class="ex-box-label">Perguntas para avaliar dor</div>
+      <p>
+        <strong>"How would you grade your pain from 1 to 10?"</strong><br/>
+        <strong>"How would you rate your pain on a scale of 1 to 10?"</strong><br/>
+        <strong>"How severe is your pain right now?"</strong><br/>
+        <strong>"Is the pain constant, or does it come and go?"</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Types of pain -->
+  <div class="card reveal">
+    <div class="card-head">Types of Pain — Qualificadores de Dor</div>
+    <div class="card-pt">Esses termos descrevem a qualidade da dor — e são exatamente os que aparecem em prontuários americanos, artigos e rounds. Memorizá-los com seus exemplos clínicos é essencial para descrever um caso com fluência.</div>
+    <div class="vgrid">
+      <div class="vitem">
+        <div class="ven">burning</div>
+        <div class="vptlabel">queimação</div>
+        <div class="vnote"><em>"The patient complained of a burning sensation in the epigastric region, consistent with heartburn."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">tingling</div>
+        <div class="vptlabel">formigamento</div>
+        <div class="vnote"><em>"People believe that tingling in the left arm signals a heart attack."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">numbing</div>
+        <div class="vptlabel">dormência (paresthesia)</div>
+        <div class="vnote"><em>"Patients with diabetes often experience numbing in their fingertips."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">raw</div>
+        <div class="vptlabel">hiperestesia / allodynia</div>
+        <div class="vnote">Sensibilidade extrema da pele. <em>"Even light touch is painful — allodynia."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">sharp pain</div>
+        <div class="vptlabel">dor lancinante, aguda</div>
+        <div class="vnote"><em>"A sharp pain in the right lower quadrant on palpation."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">stabbing pain</div>
+        <div class="vptlabel">dor em facada</div>
+        <div class="vnote"><em>"She described a stabbing pain in the chest that started suddenly."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">dull pain</div>
+        <div class="vptlabel">dor surda, localizada</div>
+        <div class="vnote"><em>"A dull, constant pain in the epigastric region."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">aching pain</div>
+        <div class="vptlabel">dor difusa, moinha</div>
+        <div class="vnote"><em>"A diffuse aching pain across the lower back."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">throbbing pain</div>
+        <div class="vptlabel">dor pulsátil</div>
+        <div class="vnote"><em>"She reported a throbbing headache since this morning."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">radiating pain</div>
+        <div class="vptlabel">dor irradiada</div>
+        <div class="vnote"><em>"The pain radiates to the left arm and jaw."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">referred pain</div>
+        <div class="vptlabel">dor referida</div>
+        <div class="vnote">Sentida em local diferente da origem: <em>"Shoulder pain from diaphragmatic irritation."</em></div>
+      </div>
+      <div class="vitem">
+        <div class="ven">cramping pain</div>
+        <div class="vptlabel">cólica / câimbra</div>
+        <div class="vnote"><em>"Cramping pain in the lower abdomen, worse after meals."</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  07 · VITAIS
+══════════════════════════════ -->
+<section id="vitals">
+  <div class="sec-head reveal">
+    <div class="sec-num">07</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Avaliação clínica</div>
+      <div class="sec-title">Vital Signs — Como Medir e Como Dizer</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Apresentar um caso em inglês começa pelos sinais vitais. Saber dizer <em>"one seventeen over seventy-eight"</em> com naturalidade, ou descrever a saturação de oxigênio corretamente, é uma das primeiras coisas que demonstra fluência clínica real. Além disso, os verbos para "aferir" são variados — e cada um tem seu contexto adequado.
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Verbos para Aferir Sinais Vitais</div>
+    <div class="card-pt">Em português dizemos "aferir" para tudo. Em inglês, o verbo varia com o contexto — mais ou menos formal, mais ou menos técnico.</div>
+    <ul class="ilist">
+      <li><strong>measure</strong> <span class="ptag">o mais genérico e correto</span> — <em>"I measured her temperature."</em> / <em>"We measured his blood pressure."</em></li>
+      <li><strong>gauge</strong> <span class="ptag">preciso / levemente técnico</span> — <em>"On gauging her sats, they were within normal limits."</em></li>
+      <li><strong>take</strong> <span class="ptag">coloquial / falado / enfermagem</span> — <em>"Can you take his BP again?"</em> / <em>"I took her temperature."</em></li>
+      <li><strong>check (upon)</strong> <span class="ptag">verificar durante rounds</span> — <em>"On checking upon her vitals, I noted the fever."</em></li>
+      <li><strong>monitor</strong> <span class="ptag">observação contínua</span> — <em>"The patient's HR is being monitored continuously."</em></li>
+      <li><strong>record</strong> <span class="ptag">registrar no prontuário</span> — <em>"The vitals were recorded every 4 hours."</em></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Como Ler Sinais Vitais em Voz Alta</div>
+    <div class="card-pt">Esta é uma habilidade prática imediata. Muitos médicos brasileiros sabem ler o número, mas travam na hora de dizer. Pratique cada um em voz alta — é uma das coisas mais ouvidas em rounds internacionais.</div>
+    <table class="vtable">
+      <thead><tr><th>Sinal</th><th>Escrito</th><th>Como dizer em inglês</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="vword">Temperature</span><span class="vpt">temp</span></td>
+          <td>37.8°C</td>
+          <td><em>"Thirty-seven point eight Celsius"</em><br/><small>EUA: 100.4°F → <em>"one hundred point four Fahrenheit"</em></small></td>
+        </tr>
+        <tr>
+          <td><span class="vword">Blood Pressure</span><span class="vpt">BP</span></td>
+          <td>117 × 78</td>
+          <td><em>"One seventeen over seventy-eight"</em><br/><small>Simplificado: <em>"BP is eleven over seven"</em> (rounds informais)</small></td>
+        </tr>
+        <tr>
+          <td><span class="vword">Heart Rate</span><span class="vpt">HR</span></td>
+          <td>125 bpm</td>
+          <td><em>"One twenty-five beats per minute"</em><br/><small>Falado: <em>"HR is one twenty-five"</em></small></td>
+        </tr>
+        <tr>
+          <td><span class="vword">Respiratory Rate</span><span class="vpt">RR</span></td>
+          <td>25 rpm</td>
+          <td><em>"Twenty-five breaths per minute"</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">Saturations</span><span class="vpt">sats / SpO2</span></td>
+          <td>98%</td>
+          <td><em>"Ninety-eight percent"</em><br/><em>"Sats are ninety-eight."</em><br/><em>"O2 sat is 98."</em></td>
+        </tr>
+        <tr>
+          <td><span class="vword">Temperature (F)</span></td>
+          <td>98.6°F</td>
+          <td><em>"Ninety-eight point six Fahrenheit"</em> (normal)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ex-box" style="margin-top:18px">
+      <div class="ex-box-label">Apresentação Clínica Completa</div>
+      <p>
+        "I attended to a <strong>60-year-old female patient</strong> today, who was diagnosed with lupus in 2020. On checking upon her vitals and measuring her temp, I could see it was high — <strong>38.4 degrees Celsius</strong>. On gauging her sats, they were <strong>ninety-seven percent</strong>. Her <strong>BP was one thirty over eighty-five</strong>, <strong>heart rate ninety-two</strong>, and <strong>respiratory rate eighteen breaths per minute</strong>. <strong>Concerning her heart rate, it was mildly elevated.</strong>"
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  08 · NÚMEROS
+══════════════════════════════ -->
+<section id="numbers">
+  <div class="sec-head reveal">
+    <div class="sec-num">08</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Numeracia clínica</div>
+      <div class="sec-title">Numbers, Dates &amp; Doses</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Erros com números em medicina têm consequências diretas para a segurança do paciente. Confundir <em>sixteen</em> com <em>sixty</em> ao comunicar uma dose ou um resultado laboratorial pode ser crítico. Além disso, o formato de datas em inglês varia entre EUA e Reino Unido — e no ambiente internacional, isso importa.
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Teens vs. Tens — O Erro Mais Perigoso</div>
+    <div class="card-pt">A diferença entre 16 e 60, ou entre 19 e 90, está na sílaba tônica — e em inglês falado rápido, isso pode ser difícil de distinguir. Em contextos clínicos, sempre confirme números críticos repetindo-os.</div>
+    <div class="num-flex">
+      <div class="num-tag">9<span>nine</span></div>
+      <div class="num-tag">16<span>six·TEEN</span></div>
+      <div class="num-tag">19<span>nine·TEEN</span></div>
+      <div class="num-tag">60<span>SIX·ty</span></div>
+      <div class="num-tag">90<span>NINE·ty</span></div>
+    </div>
+    <div class="callout tip" style="margin-top:16px">
+      <span class="callout-icon">✓</span>
+      <div><strong>Estratégia de segurança:</strong> Sempre confirme números críticos: <em>"That's sixty — six-zero?"</em> / <em>"Sixteen — one-six?"</em> Falantes nativos fazem isso rotineiramente em contextos clínicos.</div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Datas em Contexto Clínico</div>
+    <div class="card-pt">O formato de datas é diferente entre EUA e UK — e diferente do Brasil. Em contextos internacionais, é mais seguro dizer a data por extenso.</div>
+    <ul class="ilist">
+      <li><strong>Falado (universal):</strong> <em>"March 24th, 2026"</em> / <em>"The twenty-fourth of March."</em></li>
+      <li><strong>Escrito (EUA):</strong> 03/24/2026 — mês primeiro. <em>"03/24/26"</em></li>
+      <li><strong>Escrito (UK / internacional):</strong> 24/03/2026 — dia primeiro.</li>
+      <li><strong>No EMR (ISO):</strong> 2026-03-24 — ano, mês, dia.</li>
+    </ul>
+    <div class="callout mistake">
+      <span class="callout-icon">⚠</span>
+      <div><strong>Cuidado:</strong> 05/06/2026 significa <strong>5 de junho</strong> nos EUA e <strong>6 de maio</strong> no UK. Em contextos ambíguos, sempre escreva o mês por extenso: <strong>"June 5, 2026."</strong></div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Doses e Valores Laboratoriais</div>
+    <div class="card-pt">A leitura de doses é uma habilidade de segurança. Nunca omita o zero antes do ponto decimal — é uma regra de segurança do paciente internacionalmente reconhecida.</div>
+    <ul class="ilist">
+      <li><strong>500mg twice a day:</strong> <em>"five hundred milligrams twice a day"</em></li>
+      <li><strong>0.5mg:</strong> <em>"zero point five milligrams"</em> — jamais <s>"point five"</s> sozinho.</li>
+      <li><strong>1.5L:</strong> <em>"one point five litres / liters"</em></li>
+      <li><strong>Creatinine 1.2 mg/dL:</strong> <em>"one point two milligrams per deciliter"</em></li>
+      <li><strong>Hemoglobin 9.8 g/dL:</strong> <em>"nine point eight grams per deciliter"</em></li>
+      <li><strong>25,000 platelets:</strong> <em>"twenty-five thousand"</em></li>
+    </ul>
+    <div class="callout note" style="margin-top:14px">
+      <span class="callout-icon">📌</span>
+      <div><strong>Regra de ouro:</strong> <em>"Leading zero, trailing zero"</em> — sempre escreva 0.5 (não .5) e nunca escreva 5.0 quando 5 já é suficiente. Essa é uma das "Dangerous Abbreviations" da Joint Commission americana.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  09 · ANAMNESE
+══════════════════════════════ -->
+<section id="history">
+  <div class="sec-head reveal">
+    <div class="sec-num">09</div>
+    <div class="sec-meta">
+      <div class="sec-tag">A consulta clínica</div>
+      <div class="sec-title">History Taking — Anamnese em Inglês</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    A anamnese é o primeiro contato verbal com o paciente. Em inglês, as frases de abertura, as perguntas sobre início, duração, fatores de piora e melhora, e o histórico médico têm fórmulas consagradas. Dominar essas frases é o que permite que você foque no raciocínio clínico — sem travar no inglês.
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Abrindo a Consulta</div>
+    <div class="card-pt">A primeira frase dá o tom da consulta. Escolha a abertura de acordo com o contexto — emergência, ambulatório ou ward round.</div>
+    <ul class="ilist">
+      <li><strong>"What brings you in today?"</strong> <span class="ptag">o mais natural no EUA — ambulatório</span></li>
+      <li><strong>"What seems to be the problem?"</strong> <span class="ptag">ligeiramente mais formal</span></li>
+      <li><strong>"How can I help you today?"</strong> <span class="ptag">centrado no paciente — primary care</span></li>
+      <li><strong>"Tell me what's been going on."</strong> <span class="ptag">convida narrativa — open-ended</span></li>
+      <li><strong>"What's troubling you?"</strong> <span class="ptag">informal, empático</span></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Onset, Duration &amp; Pattern — Início, Duração e Padrão</div>
+    <div class="card-pt">O padrão <em>OPQRST</em> (Onset, Palliating/Provocating factors, Quality, Radiation, Severity, Time) é o roteiro clássico americano de anamnese de dor. Estas perguntas cobrem os pilares desse roteiro.</div>
+    <ul class="ilist">
+      <li><strong>"When did it start?"</strong> / <strong>"When did this begin?"</strong> <span class="ptag">início</span></li>
+      <li><strong>"Did it start suddenly or gradually?"</strong> <span class="ptag">onset abrupto vs. insidioso</span></li>
+      <li><strong>"How long has this been going on?"</strong> <span class="ptag">duração</span></li>
+      <li><strong>"Is it constant, or does it come and go?"</strong> <span class="ptag">contínuo vs. intermitente</span></li>
+      <li><strong>"Have you experienced this before?"</strong> <span class="ptag">histórico de episódios prévios</span></li>
+      <li><strong>"Is it getting better, worse, or staying the same?"</strong> <span class="ptag">evolução</span></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Aggravating &amp; Relieving Factors</div>
+    <div class="card-pt">Fatores de piora e melhora são determinantes para o diagnóstico diferencial. Saiba perguntar com precisão — e com naturalidade.</div>
+    <ul class="ilist">
+      <li><strong>"What makes it worse?"</strong> <span class="ptag">fatores de piora</span></li>
+      <li><strong>"What makes it better?"</strong> <span class="ptag">fatores de melhora</span></li>
+      <li><strong>"Is it worse with movement / breathing / eating / lying down?"</strong></li>
+      <li><strong>"Does it improve with rest / food / position change?"</strong></li>
+      <li><strong>"Does it wake you up at night?"</strong> <span class="ptag">piora noturna — importante para diagnóstico</span></li>
+      <li><strong>"Does anything relieve it at all?"</strong> <span class="ptag">quando nada melhora — red flag</span></li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-head">Past Medical History &amp; Medications</div>
+    <div class="card-pt">Esta parte da anamnese tem uma sequência relativamente padronizada em inglês clínico. Memorizar essas frases permite que você flua pela consulta com confiança.</div>
+    <ul class="ilist">
+      <li><strong>"Do you have any past medical conditions?"</strong> / <strong>"Any significant medical history?"</strong></li>
+      <li><strong>"Are you currently taking any medications?"</strong> / <strong>"Are you on any meds?"</strong> <span class="ptag">mais informal</span></li>
+      <li><strong>"Do you have any known drug allergies?"</strong></li>
+      <li><strong>"Have you had any surgeries in the past?"</strong></li>
+      <li><strong>"Is there a family history of…?"</strong> <span class="ptag">ex: "heart disease, diabetes, cancer"</span></li>
+      <li><strong>"Do you smoke? Drink alcohol? Use any recreational drugs?"</strong> <span class="ptag">social history</span></li>
+    </ul>
+  </div>
+
+  <div class="ex-box reveal">
+    <div class="ex-box-label">Apresentação Clínica Completa — Self-Study Model</div>
+    <p>
+      "I attended to a <strong>60-year-old female patient</strong> today, who was diagnosed with lupus in 2020. She came in <strong>complaining of</strong> a burning sensation in the epigastric region for the past 3 days. The pain is <strong>moderate</strong>, rated 5 out of 10, <strong>constant</strong>, and <strong>worsens after meals</strong>. There are no relieving factors. She <strong>denied</strong> any nausea, vomiting, or fever. She is <strong>currently on</strong> hydroxychloroquine and prednisone. She has <strong>no known drug allergies</strong>. On checking her vitals, her temperature was elevated at <strong>38.2 degrees Celsius</strong>. BP was <strong>one thirty over eighty-five</strong>, heart rate <strong>ninety-two</strong>, and sats <strong>ninety-seven percent</strong>. On physical exam, the abdomen was <strong>soft but tender</strong> on epigastric palpation."
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  10 · DOCUMENTAÇÃO
+══════════════════════════════ -->
+<section id="documentation">
+  <div class="sec-head reveal">
+    <div class="sec-num">10</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Registros clínicos</div>
+      <div class="sec-title">Clinical Documentation</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Todo médico que trabalha ou publica em ambiente anglófono precisa conhecer o nome correto de cada documento clínico. Pedir um <em>"atestado"</em> como <em>"attestation"</em> vai gerar confusão — o correto é <em>medical certificate</em>. E um prontuário não é um <em>"handbook"</em> — é um <em>EMR</em> (Electronic Medical Record).
+  </div>
+
+  <div class="doc-grid reveal">
+    <div class="doc-item">
+      <div class="doc-en">Admission Form</div>
+      <div class="doc-pt">Ficha de admissão</div>
+      <div class="doc-note">Preenchida na chegada do paciente ao hospital.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Discharge Summary</div>
+      <div class="doc-pt">Sumário de alta</div>
+      <div class="doc-note">Documento que resume toda a internação ao dar alta ao paciente.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">EMR — Electronic Medical Record</div>
+      <div class="doc-pt">Prontuário eletrônico</div>
+      <div class="doc-note">Também: <em>EHR (Electronic Health Record)</em> — versão mais abrangente que inclui histórico fora do hospital.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Progress Note / SOAP Note</div>
+      <div class="doc-pt">Evolução médica diária</div>
+      <div class="doc-note">SOAP = Subjective, Objective, Assessment, Plan — o formato padrão de evolução nos EUA.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Consent Form</div>
+      <div class="doc-pt">Termo de consentimento informado</div>
+      <div class="doc-note"><em>"The patient signed the consent form before the procedure."</em></div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Medical Certificate</div>
+      <div class="doc-pt">Atestado médico</div>
+      <div class="doc-note">Não confundir com <em>certification</em> (certificação profissional).</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Referral Letter</div>
+      <div class="doc-pt">Carta de encaminhamento</div>
+      <div class="doc-note"><em>"I wrote a referral letter to the cardiologist."</em></div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">DNR — Do-Not-Resuscitate</div>
+      <div class="doc-pt">Ordem de não reanimação</div>
+      <div class="doc-note">Também: <em>AND (Allow Natural Death)</em> — linguagem mais centrada no paciente.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Operative Report</div>
+      <div class="doc-pt">Relatório cirúrgico</div>
+      <div class="doc-note">Descrição detalhada do procedimento cirúrgico realizado.</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Lab Report / Imaging Report</div>
+      <div class="doc-pt">Laudo laboratorial / de imagem</div>
+      <div class="doc-note"><em>"The radiologist's report described a 2cm nodule."</em></div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Prescription</div>
+      <div class="doc-pt">Receita médica</div>
+      <div class="doc-note"><em>"I wrote a prescription for metformin."</em> — não use <em>recipe</em> (receita de culinária).</div>
+    </div>
+    <div class="doc-item">
+      <div class="doc-en">Report (Medical Report)</div>
+      <div class="doc-pt">Relatório médico</div>
+      <div class="doc-note">Mais amplo que <em>certificate</em> — inclui análise e parecer clínico.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  11 · ABREVIATURAS
+══════════════════════════════ -->
+<section id="abbreviations">
+  <div class="sec-head reveal">
+    <div class="sec-num">11</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Hospital shorthand</div>
+      <div class="sec-title">Common Abbreviations &amp; Dosing Terms</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Em rounds americanos, os médicos falam em abreviaturas. Se você não reconhecer <em>PRN, BID, NPO, c/o, h/o</em> imediatamente, vai perder o fio da apresentação. Essas abreviaturas aparecem em prontuários, prescrições e comunicação verbal diária.
+  </div>
+
+  <div class="abbr-grid reveal">
+    <div class="abbr-item"><div class="abbr-code">PRN</div><div class="abbr-full">pro re nata — as needed</div><div class="abbr-pt">se necessário</div></div>
+    <div class="abbr-item"><div class="abbr-code">QD</div><div class="abbr-full">once daily</div><div class="abbr-pt">uma vez ao dia</div></div>
+    <div class="abbr-item"><div class="abbr-code">BID</div><div class="abbr-full">twice a day</div><div class="abbr-pt">duas vezes ao dia</div></div>
+    <div class="abbr-item"><div class="abbr-code">TID</div><div class="abbr-full">three times a day</div><div class="abbr-pt">três vezes ao dia</div></div>
+    <div class="abbr-item"><div class="abbr-code">QID</div><div class="abbr-full">four times a day</div><div class="abbr-pt">quatro vezes ao dia</div></div>
+    <div class="abbr-item"><div class="abbr-code">NPO</div><div class="abbr-full">nil per os (nothing by mouth)</div><div class="abbr-pt">nada por via oral</div></div>
+    <div class="abbr-item"><div class="abbr-code">SOB</div><div class="abbr-full">shortness of breath</div><div class="abbr-pt">dispneia</div></div>
+    <div class="abbr-item"><div class="abbr-code">c/o</div><div class="abbr-full">complains of</div><div class="abbr-pt">queixa de</div></div>
+    <div class="abbr-item"><div class="abbr-code">h/o</div><div class="abbr-full">history of</div><div class="abbr-pt">histórico de</div></div>
+    <div class="abbr-item"><div class="abbr-code">Dx</div><div class="abbr-full">diagnosis</div><div class="abbr-pt">diagnóstico</div></div>
+    <div class="abbr-item"><div class="abbr-code">Rx</div><div class="abbr-full">prescription / treatment plan</div><div class="abbr-pt">tratamento / prescrição</div></div>
+    <div class="abbr-item"><div class="abbr-code">Hx</div><div class="abbr-full">history</div><div class="abbr-pt">história clínica</div></div>
+    <div class="abbr-item"><div class="abbr-code">CBC</div><div class="abbr-full">Complete Blood Count</div><div class="abbr-pt">hemograma completo</div></div>
+    <div class="abbr-item"><div class="abbr-code">WBC</div><div class="abbr-full">White Blood Cell count</div><div class="abbr-pt">leucócitos</div></div>
+    <div class="abbr-item"><div class="abbr-code">Hgb / Hb</div><div class="abbr-full">Hemoglobin</div><div class="abbr-pt">hemoglobina</div></div>
+    <div class="abbr-item"><div class="abbr-code">Plt</div><div class="abbr-full">Platelets</div><div class="abbr-pt">plaquetas</div></div>
+    <div class="abbr-item"><div class="abbr-code">IV</div><div class="abbr-full">intravenous</div><div class="abbr-pt">intravenoso</div></div>
+    <div class="abbr-item"><div class="abbr-code">IM</div><div class="abbr-full">intramuscular</div><div class="abbr-pt">intramuscular</div></div>
+    <div class="abbr-item"><div class="abbr-code">PO</div><div class="abbr-full">per os — by mouth</div><div class="abbr-pt">via oral</div></div>
+    <div class="abbr-item"><div class="abbr-code">STAT</div><div class="abbr-full">statim — immediately</div><div class="abbr-pt">imediatamente / urgente</div></div>
+    <div class="abbr-item"><div class="abbr-code">CC</div><div class="abbr-full">chief complaint</div><div class="abbr-pt">queixa principal</div></div>
+    <div class="abbr-item"><div class="abbr-code">PMH</div><div class="abbr-full">past medical history</div><div class="abbr-pt">antecedentes pessoais</div></div>
+    <div class="abbr-item"><div class="abbr-code">FH</div><div class="abbr-full">family history</div><div class="abbr-pt">antecedentes familiares</div></div>
+    <div class="abbr-item"><div class="abbr-code">SH</div><div class="abbr-full">social history</div><div class="abbr-pt">história social (tabaco, álcool etc.)</div></div>
+    <div class="abbr-item"><div class="abbr-code">A&amp;O</div><div class="abbr-full">alert and oriented</div><div class="abbr-pt">alerta e orientado</div></div>
+    <div class="abbr-item"><div class="abbr-code">ABX</div><div class="abbr-full">antibiotics</div><div class="abbr-pt">antibióticos (falado)</div></div>
+    <div class="abbr-item"><div class="abbr-code">BP</div><div class="abbr-full">blood pressure</div><div class="abbr-pt">pressão arterial</div></div>
+    <div class="abbr-item"><div class="abbr-code">AKI</div><div class="abbr-full">acute kidney injury</div><div class="abbr-pt">injúria renal aguda</div></div>
+  </div>
+
+  <div class="callout tip reveal" style="margin-top:20px">
+    <span class="callout-icon">✓</span>
+    <div><strong>Dica de estudo:</strong> Crie flashcards com as abreviaturas e pratique reconhecê-las em textos de prontuários e artigos. A maioria dessas siglas você vai encontrar já no primeiro artigo clínico que ler em inglês.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+  12 · REGISTRO
+══════════════════════════════ -->
+<section id="register">
+  <div class="sec-head reveal">
+    <div class="sec-num">12</div>
+    <div class="sec-meta">
+      <div class="sec-tag">Consciência comunicativa</div>
+      <div class="sec-title">Register — Colega · Prontuário · Paciente</div>
+    </div>
+  </div>
+
+  <div class="pt-intro reveal">
+    <strong>Por que isso importa?</strong><br/>
+    Registro (<em>register</em>) é o nível de formalidade e o vocabulário adequado para cada contexto comunicativo. Em medicina, o mesmo caso clínico é descrito de três formas completamente diferentes: a linguagem técnica e rápida que você usa com seu colega, a linguagem precisa e formal do prontuário, e a linguagem acessível e empática que você usa com o paciente. Dominar os três registros é o que distingue um médico linguisticamente competente de um médico verdadeiramente fluente.
+  </div>
+
+  <div class="reg-grid reveal">
+    <div class="reg-col c1">
+      <div class="reg-label">Falando com o Colega</div>
+      <div class="reg-phrase">"Her sats dropped. She's tachy and febrile. I'm thinking sepsis — ordered blood cultures and started broad-spectrum abx."</div>
+    </div>
+    <div class="reg-col c2">
+      <div class="reg-label">Escrevendo no Prontuário (EMR)</div>
+      <div class="reg-phrase">"The patient presented with oxygen saturation of 88%, heart rate of 118 bpm, and temperature of 38.9°C. Sepsis protocol was initiated. Blood cultures were drawn and empirical antibiotic therapy was commenced."</div>
+    </div>
+    <div class="reg-col c3">
+      <div class="reg-label">Falando com o Paciente</div>
+      <div class="reg-phrase">"Your oxygen levels dropped a bit, and your heart is beating faster than it should. We think there may be an infection, so we're going to start some medicine and run a few tests."</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:20px">
+    <div class="card-head">Vocabulário por Registro</div>
+    <div class="card-pt">A tabela abaixo mostra como a mesma condição clínica é expressa de formas diferentes dependendo do interlocutor. Pratique as três colunas — cada uma tem seu contexto.</div>
+    <table class="vtable">
+      <thead><tr><th>Formal / EMR</th><th>Colega / Spoken</th><th>Para o Paciente</th></tr></thead>
+      <tbody>
+        <tr><td>tachycardia</td><td>tachy / the heart's racing</td><td>your heart is beating too fast</td></tr>
+        <tr><td>febrile / pyrexia</td><td>she's got a fever / febrile</td><td>you have a fever</td></tr>
+        <tr><td>dyspnea / SOB</td><td>she's short of breath</td><td>you're having trouble breathing</td></tr>
+        <tr><td>hypertension</td><td>BP is up / she's hypertensive</td><td>your blood pressure is high</td></tr>
+        <tr><td>administer antibiotics</td><td>give abx / start the ABX</td><td>we'll give you medicine through the drip</td></tr>
+        <tr><td>myocardial infarction</td><td>MI / heart attack</td><td>a heart attack</td></tr>
+        <tr><td>nephrolithiasis</td><td>kidney stone</td><td>a stone in your kidney</td></tr>
+        <tr><td>cerebrovascular accident</td><td>CVA / stroke</td><td>a stroke / a brain attack</td></tr>
+        <tr><td>urinary tract infection</td><td>UTI</td><td>a urine infection / bladder infection</td></tr>
+        <tr><td>hypoglycemia</td><td>hypo / low sugar</td><td>your blood sugar dropped</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout note reveal" style="margin-top:4px">
+    <span class="callout-icon">📌</span>
+    <div><strong>Reflexão final:</strong> A fluência clínica não é apenas saber as palavras certas — é saber qual palavra usar, com quem, em qual momento. Um médico que usa jargão técnico com o paciente é tão falho quanto um que usa linguagem coloquial no prontuário. <em>Register awareness</em> é uma competência clínica, não apenas linguística.</div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <div>MD Talk · <span>Medical English for Brazilian Physicians</span> · TMEP Method</div>
+  <div style="margin-top:8px;font-size:11px;opacity:.6">Medical Terminology 1 · Self-Study Version · March 2026</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 50);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+reveals.forEach(el => io.observe(el));
+
+// Active nav
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  links.forEach(a => {
+    const isActive = a.getAttribute('href') === '#' + cur;
+    a.classList.toggle('active', isActive);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
